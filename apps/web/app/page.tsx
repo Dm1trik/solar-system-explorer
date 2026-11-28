@@ -1,3 +1,11 @@
+import Sidebar from "./components/Sidebar";
+import SolarSystem from "./components/SolarSystem";
+
 export default function Home() {
-  return <h1>Solar System Explorer</h1>;
+  return (
+    <main className="flex flex-1 bg-green-800">
+      <Sidebar />
+      <SolarSystem />
+    </main>
+  );
 }
