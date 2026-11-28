@@ -3,6 +3,9 @@ import Image from "next/image";
 import { celestialBodies } from "../constants/celestialBodies";
 import Orbit from "./Orbit";
 import Planet from "./Planet";
+import { useEffect } from "react";
+import { getPlanetaryPositions } from "@/api/getPlanetaryPositions";
+import { getPlanetAngles } from "../utils/getPlanetAngles";
 
 const initialAngles: Record<string, number> = {
   mercury: 30,
@@ -17,6 +20,12 @@ const initialAngles: Record<string, number> = {
 
 export default function SolarSystem() {
   const sun = celestialBodies.find((body) => body.id === "sun");
+
+  useEffect(() => {
+    getPlanetaryPositions()
+      .then((data) => console.log(getPlanetAngles(data)))
+      .catch((error) => console.error(error));
+  }, []);
 
   if (!sun) {
     console.error("Sun was not found in celestial bodies.");
