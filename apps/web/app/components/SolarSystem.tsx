@@ -5,7 +5,7 @@ import { celestialBodies } from "../constants/celestialBodies";
 import Orbit from "./Orbit";
 import Planet from "./Planet";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   clearError,
   fetchPlanetaryPositions,
@@ -14,6 +14,7 @@ import {
 import ErrorMessage from "./ErrorMessage";
 import type { PointerEvent } from "react";
 import { getAngleFromPosition } from "../utils/getAngleFromPosition";
+import { SYSTEM_HEIGHT, SYSTEM_WIDTH } from "../constants/solarSystem";
 
 export default function SolarSystem() {
   const sun = celestialBodies.find((body) => body.id === "sun");
@@ -23,6 +24,32 @@ export default function SolarSystem() {
   const isError = error !== null;
 
   const [draggedPlanetId, setDraggedPlanetId] = useState<string | null>(null);
+  const dispatch = useAppDispatch();
+  const containerRef = useRef<HTMLElement>(null);
+  const [scaleFactor, setScaleFactor] = useState<number | null>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+
+    if (!container) {
+      return;
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      const { width, height } = entries[0].contentRect;
+      const widthScale = width / SYSTEM_WIDTH;
+      const heightScale = height / SYSTEM_HEIGHT;
+      const newScaleFactor = Math.min(widthScale, heightScale, 1);
+
+      setScaleFactor(newScaleFactor);
+    });
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   function handlePointerDown(
     planetId: string,
@@ -57,8 +84,6 @@ export default function SolarSystem() {
     dispatch(setPlanetAngle({ id: draggedPlanetId, angle }));
   }
 
-  const dispatch = useAppDispatch();
-
   useEffect(() => {
     dispatch(fetchPlanetaryPositions());
   }, [dispatch]);
@@ -70,31 +95,41 @@ export default function SolarSystem() {
 
   return (
     <section
-      className="flex-1 relative isolate"
+      ref={containerRef}
+      className="flex-1 relative isolate min-w-0 min-h-70 sm:min-h-100 lg:min-h-135"
       onPointerMove={handlePointerMove}
     >
-      <Image
-        src={sun.image}
-        alt={sun.name}
-        width={sun.size}
-        height={sun.size}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 drop-shadow-[0_0_30px_rgba(249,115,22,0.8)]"
-      />
+      {scaleFactor !== null && (
+        <>
+          <Image
+            src={sun.image}
+            alt={sun.name}
+            width={sun.size}
+            height={sun.size}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 drop-shadow-[0_0_30px_rgba(249,115,22,0.8)]"
+            style={{
+              width: sun.size * scaleFactor,
+              height: sun.size * scaleFactor,
+            }}
+          />
 
-      {planets.map((planet) => (
-        <Orbit key={planet.id} radius={planet.orbitRadius} />
-      ))}
+          {planets.map((planet) => (
+            <Orbit key={planet.id} radius={planet.orbitRadius * scaleFactor} />
+          ))}
 
-      {planets.map((planet) => (
-        <Planet
-          key={planet.id}
-          planet={planet}
-          angle={angles[planet.id]}
-          onPointerDown={(event) => handlePointerDown(planet.id, event)}
-          onDragEnd={handleDragEnd}
-          isDragging={draggedPlanetId === planet.id}
-        />
-      ))}
+          {planets.map((planet) => (
+            <Planet
+              key={planet.id}
+              planet={planet}
+              angle={angles[planet.id]}
+              onPointerDown={(event) => handlePointerDown(planet.id, event)}
+              onDragEnd={handleDragEnd}
+              isDragging={draggedPlanetId === planet.id}
+              scaleFactor={scaleFactor}
+            />
+          ))}
+        </>
+      )}
 
       {isError && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40">

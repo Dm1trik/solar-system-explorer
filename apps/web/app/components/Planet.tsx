@@ -11,6 +11,7 @@ type Props = {
   onPointerDown: (event: PointerEvent<HTMLImageElement>) => void;
   onDragEnd: () => void;
   isDragging: boolean;
+  scaleFactor: number;
 };
 
 export default function Planet({
@@ -19,8 +20,9 @@ export default function Planet({
   onPointerDown,
   onDragEnd,
   isDragging,
+  scaleFactor,
 }: Props) {
-  const { x, y } = getPlanetPosition(planet.orbitRadius, angle);
+  const { x, y } = getPlanetPosition(planet.orbitRadius * scaleFactor, angle);
   const scale = getPlanetScale(angle);
 
   return (
@@ -38,6 +40,8 @@ export default function Planet({
         },
       )}
       style={{
+        width: planet.size * scaleFactor,
+        height: planet.size * scaleFactor,
         left: `calc(50% + ${Number(x.toFixed(3))}px)`,
         top: `calc(50% + ${Number(y.toFixed(3))}px)`,
         scale: Number(scale.toFixed(3)),
