@@ -6,6 +6,7 @@ import {
   createSlice,
   type PayloadAction,
 } from "@reduxjs/toolkit";
+import { RootState } from "../store";
 
 type PlanetsState = {
   angles: Record<string, number>;
@@ -24,12 +25,24 @@ type SetPlanetAnglePayload = {
   angle: number;
 };
 
-export const fetchPlanetaryPositions = createAsyncThunk(
+export const fetchPlanetaryPositions = createAsyncThunk<
+  Record<string, number>,
+  void,
+  { state: RootState }
+>(
   "planets/fetchPlanetaryPositions",
   async () => {
     const data = await getPlanetaryPositions();
 
     return getPlanetAngles(data);
+  },
+  {
+    condition: (_, { getState }) => {
+      const state = getState();
+      const status = state.planets.status;
+
+      return status !== "loading";
+    },
   },
 );
 
