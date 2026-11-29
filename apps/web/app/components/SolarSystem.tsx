@@ -3,29 +3,19 @@ import Image from "next/image";
 import { celestialBodies } from "../constants/celestialBodies";
 import Orbit from "./Orbit";
 import Planet from "./Planet";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { useEffect } from "react";
-import { getPlanetaryPositions } from "@/api/getPlanetaryPositions";
-import { getPlanetAngles } from "../utils/getPlanetAngles";
-
-const initialAngles: Record<string, number> = {
-  mercury: 30,
-  venus: 150,
-  earth: 90,
-  mars: 220,
-  jupiter: 45,
-  saturn: 320,
-  uranus: 180,
-  neptune: 270,
-};
+import { fetchPlanetaryPositions } from "../store/slices/planetsSlice";
 
 export default function SolarSystem() {
   const sun = celestialBodies.find((body) => body.id === "sun");
+  const angles = useAppSelector((state) => state.planets.angles);
+
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    getPlanetaryPositions()
-      .then((data) => console.log(getPlanetAngles(data)))
-      .catch((error) => console.error(error));
-  }, []);
+    dispatch(fetchPlanetaryPositions());
+  }, [dispatch]);
 
   if (!sun) {
     console.error("Sun was not found in celestial bodies.");
@@ -49,11 +39,7 @@ export default function SolarSystem() {
       ))}
 
       {planets.map((planet) => (
-        <Planet
-          key={planet.id}
-          planet={planet}
-          angle={initialAngles[planet.id]}
-        />
+        <Planet key={planet.id} planet={planet} angle={angles[planet.id]} />
       ))}
     </section>
   );
