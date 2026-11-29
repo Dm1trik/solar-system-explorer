@@ -1,15 +1,19 @@
 "use client";
+
 import Image from "next/image";
 import { celestialBodies } from "../constants/celestialBodies";
 import Orbit from "./Orbit";
 import Planet from "./Planet";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   clearError,
   fetchPlanetaryPositions,
+  setPlanetAngle,
 } from "../store/slices/planetsSlice";
 import ErrorMessage from "./ErrorMessage";
+import type { PointerEvent } from "react";
+import { getAngleFromPosition } from "../utils/getAngleFromPosition";
 
 export default function SolarSystem() {
   const sun = celestialBodies.find((body) => body.id === "sun");
@@ -17,6 +21,41 @@ export default function SolarSystem() {
   const planets = celestialBodies.filter((body) => body.id !== "sun");
   const error = useAppSelector((state) => state.planets.error);
   const isError = error !== null;
+
+  const [draggedPlanetId, setDraggedPlanetId] = useState<string | null>(null);
+
+  function handlePointerDown(
+    planetId: string,
+    event: PointerEvent<HTMLImageElement>,
+  ) {
+    setDraggedPlanetId(planetId);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function handleDragEnd() {
+    setDraggedPlanetId(null);
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    if (draggedPlanetId === null) {
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const x = event.clientX - centerX;
+    const y = event.clientY - centerY;
+
+    if (x === 0 && y === 0) {
+      return;
+    }
+
+    const angle = getAngleFromPosition(x, y);
+
+    dispatch(setPlanetAngle({ id: draggedPlanetId, angle }));
+  }
 
   const dispatch = useAppDispatch();
 
@@ -30,7 +69,10 @@ export default function SolarSystem() {
   }
 
   return (
-    <section className="flex-1 relative isolate">
+    <section
+      className="flex-1 relative isolate"
+      onPointerMove={handlePointerMove}
+    >
       <Image
         src={sun.image}
         alt={sun.name}
@@ -44,7 +86,14 @@ export default function SolarSystem() {
       ))}
 
       {planets.map((planet) => (
-        <Planet key={planet.id} planet={planet} angle={angles[planet.id]} />
+        <Planet
+          key={planet.id}
+          planet={planet}
+          angle={angles[planet.id]}
+          onPointerDown={(event) => handlePointerDown(planet.id, event)}
+          onDragEnd={handleDragEnd}
+          isDragging={draggedPlanetId === planet.id}
+        />
       ))}
 
       {isError && (
