@@ -1,5 +1,5 @@
-import { RefreshCw } from "lucide-react";
 import Logo from "./Logo";
+import RefreshButton from "./RefreshButton";
 
 export default function Header() {
   return (
@@ -11,13 +11,7 @@ export default function Header() {
           Explore planetary positions in an interactive view
         </p>
       </div>
-      <button
-        type="button"
-        className="bg-blue-700 w-32 h-12 rounded-lg cursor-pointer hover:bg-blue-500 transition-colors flex items-center justify-center gap-2"
-      >
-        <RefreshCw className="size-5" />
-        Refresh
-      </button>
+      <RefreshButton />
     </header>
   );
 }

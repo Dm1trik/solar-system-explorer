@@ -42,6 +42,9 @@ const planetsSlice = createSlice({
 
       state.angles[id] = angle;
     },
+    clearError: (state) => {
+      state.error = null;
+    },
   },
   extraReducers(builder) {
     builder.addCase(fetchPlanetaryPositions.pending, (state) => {
@@ -62,6 +65,6 @@ const planetsSlice = createSlice({
   },
 });
 
-export const { setPlanetAngle } = planetsSlice.actions;
+export const { setPlanetAngle, clearError } = planetsSlice.actions;
 
 export default planetsSlice.reducer;
