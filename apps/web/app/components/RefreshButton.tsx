@@ -13,7 +13,7 @@ export default function RefreshButton() {
   return (
     <button
       type="button"
-      className="bg-blue-700 w-12 sm:w-32 h-12 shrink-0 rounded-lg cursor-pointer transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:bg-blue-500"
+      className="bg-blue-900 w-12 sm:w-32 h-12 shrink-0 rounded-lg cursor-pointer transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:bg-blue-700"
       disabled={isLoading}
       aria-label="Refresh planetary positions"
       onClick={() => dispatch(fetchPlanetaryPositions())}
