@@ -14,12 +14,24 @@ import {
 import ErrorMessage from "./ErrorMessage";
 import type { PointerEvent } from "react";
 import { getAngleFromPosition } from "../utils/getAngleFromPosition";
-import { SYSTEM_HEIGHT, SYSTEM_WIDTH } from "../constants/solarSystem";
+import {
+  SYSTEM_WIDTH,
+  MAX_ORBIT_RADIUS,
+  SYSTEM_VERTICAL_PADDING,
+  MOBILE_ORBIT_FLATTENING,
+  TABLET_ORBIT_FLATTENING,
+  DESKTOP_ORBIT_FLATTENING,
+} from "../constants/solarSystem";
 import cn from "classnames";
 
 type Props = {
   hoveredPlanetId: string | null;
   onHoverChange: (id: string | null) => void;
+};
+
+type SystemLayout = {
+  scaleFactor: number;
+  orbitFlattening: number;
 };
 
 export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
@@ -32,7 +44,7 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
   const [draggedPlanetId, setDraggedPlanetId] = useState<string | null>(null);
   const dispatch = useAppDispatch();
   const containerRef = useRef<HTMLElement>(null);
-  const [scaleFactor, setScaleFactor] = useState<number | null>(null);
+  const [systemLayout, setSystemLayout] = useState<SystemLayout | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -43,11 +55,27 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
 
     const observer = new ResizeObserver((entries) => {
       const { width, height } = entries[0].contentRect;
-      const widthScale = width / SYSTEM_WIDTH;
-      const heightScale = height / SYSTEM_HEIGHT;
-      const newScaleFactor = Math.min(widthScale, heightScale, 1);
 
-      setScaleFactor(newScaleFactor);
+      let orbitFlattening = DESKTOP_ORBIT_FLATTENING;
+
+      if (width < 640) {
+        orbitFlattening = MOBILE_ORBIT_FLATTENING;
+      } else if (width < 1024) {
+        orbitFlattening = TABLET_ORBIT_FLATTENING;
+      }
+
+      const systemHeight =
+        MAX_ORBIT_RADIUS * 2 * orbitFlattening + SYSTEM_VERTICAL_PADDING;
+
+      const widthScale = width / SYSTEM_WIDTH;
+      const heightScale = height / systemHeight;
+
+      const scaleFactor = Math.min(widthScale, heightScale, 1);
+
+      setSystemLayout({
+        scaleFactor,
+        orbitFlattening,
+      });
     });
 
     observer.observe(container);
@@ -70,11 +98,12 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
   }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
-    if (draggedPlanetId === null) {
+    if (draggedPlanetId === null || systemLayout === null) {
       return;
     }
 
     const rect = event.currentTarget.getBoundingClientRect();
+
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -85,7 +114,7 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
       return;
     }
 
-    const angle = getAngleFromPosition(x, y);
+    const angle = getAngleFromPosition(x, y, systemLayout.orbitFlattening);
 
     dispatch(setPlanetAngle({ id: draggedPlanetId, angle }));
   }
@@ -105,7 +134,7 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
       className="flex-1 relative isolate min-w-0 min-h-70 sm:min-h-100 lg:min-h-135"
       onPointerMove={handlePointerMove}
     >
-      {scaleFactor !== null && (
+      {systemLayout !== null && (
         <>
           <Image
             src={sun.image}
@@ -123,8 +152,8 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
               },
             )}
             style={{
-              width: sun.size * scaleFactor,
-              height: sun.size * scaleFactor,
+              width: sun.size * systemLayout.scaleFactor,
+              height: sun.size * systemLayout.scaleFactor,
             }}
             onPointerEnter={() => onHoverChange(sun.id)}
             onPointerLeave={() => onHoverChange(null)}
@@ -133,7 +162,8 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
           {planets.map((planet) => (
             <Orbit
               key={planet.id}
-              radius={planet.orbitRadius * scaleFactor}
+              radius={planet.orbitRadius * systemLayout.scaleFactor}
+              orbitFlattening={systemLayout.orbitFlattening}
               isHighlighted={draggedPlanetId === planet.id}
             />
           ))}
@@ -146,10 +176,11 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
               onPointerDown={(event) => handlePointerDown(planet.id, event)}
               onDragEnd={handleDragEnd}
               isDragging={draggedPlanetId === planet.id}
-              scaleFactor={scaleFactor}
+              scaleFactor={systemLayout.scaleFactor}
               isHighlighted={hoveredPlanetId === planet.id}
               onPointerEnter={() => onHoverChange(planet.id)}
               onPointerLeave={() => onHoverChange(null)}
+              orbitFlattening={systemLayout.orbitFlattening}
             />
           ))}
         </>

@@ -1,7 +1,9 @@
-import { ORBIT_FLATTENING } from "../constants/solarSystem";
-
-export function getAngleFromPosition(x: number, y: number): number {
-  const correctedY = y / ORBIT_FLATTENING;
+export function getAngleFromPosition(
+  x: number,
+  y: number,
+  orbitFlattening: number,
+): number {
+  const correctedY = y / orbitFlattening;
 
   const radians = Math.atan2(correctedY, x);
   const degrees = radians * (180 / Math.PI);

@@ -1,12 +1,16 @@
-import { ORBIT_FLATTENING } from "../constants/solarSystem";
 import cn from "classnames";
 
 type Props = {
   radius: number;
   isHighlighted: boolean;
+  orbitFlattening: number;
 };
 
-export default function Orbit({ radius, isHighlighted }: Props) {
+export default function Orbit({
+  radius,
+  isHighlighted,
+  orbitFlattening,
+}: Props) {
   return (
     <div
       className={cn(
@@ -19,7 +23,7 @@ export default function Orbit({ radius, isHighlighted }: Props) {
       )}
       style={{
         width: radius * 2,
-        height: radius * 2 * ORBIT_FLATTENING,
+        height: radius * 2 * orbitFlattening,
       }}
       aria-hidden="true"
     ></div>

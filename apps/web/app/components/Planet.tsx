@@ -15,6 +15,7 @@ type Props = {
   isHighlighted: boolean;
   onPointerEnter: () => void;
   onPointerLeave: () => void;
+  orbitFlattening: number;
 };
 
 export default function Planet({
@@ -27,8 +28,13 @@ export default function Planet({
   isHighlighted,
   onPointerEnter,
   onPointerLeave,
+  orbitFlattening,
 }: Props) {
-  const { x, y } = getPlanetPosition(planet.orbitRadius * scaleFactor, angle);
+  const { x, y } = getPlanetPosition(
+    planet.orbitRadius * scaleFactor,
+    angle,
+    orbitFlattening,
+  );
   const scale = getPlanetScale(angle);
 
   return (
