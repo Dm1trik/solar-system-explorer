@@ -9,5 +9,14 @@
   ],
   "overrides": {
     "lightningcss": "1.30.1"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:mobile": "npm run start --workspace=apps/mobile",
+    "dev:mobile:clear": "npm run start --workspace=apps/mobile -- --clear",
+    "build:web": "npm run build --workspace=apps/web",
+    "start:web": "npm run start --workspace=apps/web",
+    "lint:web": "npm run lint --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   }
 }
