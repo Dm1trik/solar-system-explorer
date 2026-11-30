@@ -1,6 +1,7 @@
-import { celestialBodies } from "../constants/celestialBodies";
+import { celestialBodies } from "@solar-system/core";
 import Image from "next/image";
 import cn from "classnames";
+import { planetImages } from "../constants/planetImages";
 
 type Props = {
   hoveredPlanetId: string | null;
@@ -25,7 +26,7 @@ export default function Sidebar({ hoveredPlanetId, onHoverChange }: Props) {
               onPointerLeave={() => onHoverChange(null)}
             >
               <Image
-                src={planet.image}
+                src={planetImages[planet.id]}
                 alt=""
                 width={40}
                 height={40}

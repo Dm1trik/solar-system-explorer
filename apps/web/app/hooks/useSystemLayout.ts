@@ -6,7 +6,7 @@ import {
   SYSTEM_VERTICAL_PADDING,
   SYSTEM_WIDTH,
   TABLET_ORBIT_FLATTENING,
-} from "../constants/solarSystem";
+} from "@solar-system/core/src/constants/solarSystem";
 
 type SystemLayout = {
   scaleFactor: number;

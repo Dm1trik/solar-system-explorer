@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { celestialBodies } from "../constants/celestialBodies";
+import { celestialBodies } from "@solar-system/core";
 import Orbit from "./Orbit";
 import Planet from "./Planet";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
@@ -17,6 +17,7 @@ import type { PointerEvent } from "react";
 import { getAngleFromPosition } from "@solar-system/core";
 import cn from "classnames";
 import { useSystemLayout } from "../hooks/useSystemLayout";
+import { planetImages } from "../constants/planetImages";
 
 type Props = {
   hoveredPlanetId: string | null;
@@ -117,7 +118,7 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
       {systemLayout !== null && (
         <>
           <Image
-            src={sun.image}
+            src={planetImages[sun.id]}
             alt={sun.name}
             width={sun.size}
             height={sun.size}

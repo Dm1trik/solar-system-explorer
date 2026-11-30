@@ -1,9 +1,10 @@
-import { CelestialBody } from "../types/celestialBody";
+import type { CelestialBody } from "@solar-system/core";
 import Image from "next/image";
 import { getPlanetPosition } from "@solar-system/core";
-import { getPlanetScale } from "../utils/getPlanetScale";
+import { getPlanetScale } from "@solar-system/core/src/utils/getPlanetScale";
 import type { PointerEvent } from "react";
 import cn from "classnames";
+import { planetImages } from "../constants/planetImages";
 
 type Props = {
   planet: CelestialBody;
@@ -41,7 +42,7 @@ export default function Planet({
 
   return (
     <Image
-      src={planet.image}
+      src={planetImages[planet.id]}
       alt={planet.name}
       width={planet.size}
       height={planet.size}

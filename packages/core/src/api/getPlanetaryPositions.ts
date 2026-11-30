@@ -1,4 +1,4 @@
-import type { PlanetaryPositionsResponse } from "@/app/types/planetaryPositions";
+import type { PlanetaryPositionsResponse } from "../types/planetaryPositions";
 
 export async function getPlanetaryPositions(): Promise<PlanetaryPositionsResponse> {
   const response = await fetch(
