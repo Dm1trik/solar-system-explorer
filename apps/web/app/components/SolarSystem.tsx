@@ -52,6 +52,8 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
   const status = useAppSelector((state) => state.planets.status);
   const isLoading = status === "loading";
 
+  const activePointerId = useRef<number | null>(null);
+
   useEffect(() => {
     const container = containerRef.current;
 
@@ -95,24 +97,31 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
     planetId: string,
     event: PointerEvent<HTMLImageElement>,
   ) {
-    if (isLoading) {
+    if (isLoading || activePointerId.current !== null || event.button !== 0) {
       return;
     }
 
-    dispatch(setDraggedPlanetId(planetId));
     event.currentTarget.setPointerCapture(event.pointerId);
+    activePointerId.current = event.pointerId;
+    dispatch(setDraggedPlanetId(planetId));
   }
 
-  function handleDragEnd() {
+  function handleDragEnd(event: PointerEvent<HTMLImageElement>) {
+    if (activePointerId.current !== event.pointerId) {
+      return;
+    }
+
+    activePointerId.current = null;
     dispatch(setDraggedPlanetId(null));
   }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
-    if (draggedPlanetId === null || systemLayout === null) {
-      return;
-    }
-
-    if (isLoading) {
+    if (
+      draggedPlanetId === null ||
+      systemLayout === null ||
+      isLoading ||
+      activePointerId.current !== event.pointerId
+    ) {
       return;
     }
 

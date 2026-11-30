@@ -9,7 +9,7 @@ type Props = {
   planet: CelestialBody;
   angle: number;
   onPointerDown: (event: PointerEvent<HTMLImageElement>) => void;
-  onDragEnd: () => void;
+  onDragEnd: (event: PointerEvent<HTMLImageElement>) => void;
   isDragging: boolean;
   scaleFactor: number;
   isHighlighted: boolean;
