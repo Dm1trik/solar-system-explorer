@@ -169,12 +169,10 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
       )}
 
       {isError && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40">
-          <ErrorMessage
-            message="Unable to load planetary positions. Showing existing positions. Please try again."
-            onClose={() => dispatch(clearError())}
-          />
-        </div>
+        <ErrorMessage
+          message="Unable to load planetary positions. Showing existing positions. Please try again."
+          onClose={() => dispatch(clearError())}
+        />
       )}
     </section>
   );
