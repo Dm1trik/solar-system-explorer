@@ -1,6 +1,6 @@
 import { CelestialBody } from "../types/celestialBody";
 import Image from "next/image";
-import { getPlanetPosition } from "../utils/getPlanetPosition";
+import { getPlanetPosition } from "@solar-system/core";
 import { getPlanetScale } from "../utils/getPlanetScale";
 import type { PointerEvent } from "react";
 import cn from "classnames";

@@ -14,7 +14,7 @@ import {
 } from "../store/slices/planetsSlice";
 import ErrorMessage from "./ErrorMessage";
 import type { PointerEvent } from "react";
-import { getAngleFromPosition } from "../utils/getAngleFromPosition";
+import { getAngleFromPosition } from "@solar-system/core";
 import cn from "classnames";
 import { useSystemLayout } from "../hooks/useSystemLayout";
 

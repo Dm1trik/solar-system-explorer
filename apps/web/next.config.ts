@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: false,
   partialPrefetching: false,
+  transpilePackages: ["@solar-system/core"],
   turbopack: {
     rules: {
       "*.css": {
