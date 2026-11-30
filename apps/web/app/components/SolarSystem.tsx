@@ -5,7 +5,7 @@ import { celestialBodies } from "../constants/celestialBodies";
 import Orbit from "./Orbit";
 import Planet from "./Planet";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   clearError,
   fetchPlanetaryPositions,
@@ -15,24 +15,12 @@ import {
 import ErrorMessage from "./ErrorMessage";
 import type { PointerEvent } from "react";
 import { getAngleFromPosition } from "../utils/getAngleFromPosition";
-import {
-  SYSTEM_WIDTH,
-  MAX_ORBIT_RADIUS,
-  SYSTEM_VERTICAL_PADDING,
-  MOBILE_ORBIT_FLATTENING,
-  TABLET_ORBIT_FLATTENING,
-  DESKTOP_ORBIT_FLATTENING,
-} from "../constants/solarSystem";
 import cn from "classnames";
+import { useSystemLayout } from "../hooks/useSystemLayout";
 
 type Props = {
   hoveredPlanetId: string | null;
   onHoverChange: (id: string | null) => void;
-};
-
-type SystemLayout = {
-  scaleFactor: number;
-  orbitFlattening: number;
 };
 
 export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
@@ -46,52 +34,12 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
     (state) => state.planets.draggedPlanetId,
   );
   const dispatch = useAppDispatch();
-  const containerRef = useRef<HTMLElement>(null);
-  const [systemLayout, setSystemLayout] = useState<SystemLayout | null>(null);
+  const { containerRef, systemLayout } = useSystemLayout();
 
   const status = useAppSelector((state) => state.planets.status);
   const isLoading = status === "loading";
 
   const activePointerId = useRef<number | null>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-
-    if (!container) {
-      return;
-    }
-
-    const observer = new ResizeObserver((entries) => {
-      const { width, height } = entries[0].contentRect;
-
-      let orbitFlattening = DESKTOP_ORBIT_FLATTENING;
-
-      if (width < 640) {
-        orbitFlattening = MOBILE_ORBIT_FLATTENING;
-      } else if (width < 1024) {
-        orbitFlattening = TABLET_ORBIT_FLATTENING;
-      }
-
-      const systemHeight =
-        MAX_ORBIT_RADIUS * 2 * orbitFlattening + SYSTEM_VERTICAL_PADDING;
-
-      const widthScale = width / SYSTEM_WIDTH;
-      const heightScale = height / systemHeight;
-
-      const scaleFactor = Math.min(widthScale, heightScale, 1);
-
-      setSystemLayout({
-        scaleFactor,
-        orbitFlattening,
-      });
-    });
-
-    observer.observe(container);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
 
   function handlePointerDown(
     planetId: string,
