@@ -108,11 +108,6 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
     return null;
   }
 
-  if (!sun) {
-    console.error("Sun was not found in celestial bodies.");
-    return null;
-  }
-
   return (
     <section
       ref={containerRef}
