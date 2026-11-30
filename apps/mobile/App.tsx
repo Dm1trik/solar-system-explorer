@@ -7,6 +7,7 @@ import StoreProvider from "./src/store/StoreProvider";
 import Header from "./src/components/Header";
 import Footer from "./src/components/Footer";
 import SolarSystem from "./src/components/SolarSystem";
+import ErrorMessage from "./src/components/ErrorMessage";
 
 function AppContent() {
   return (
@@ -22,6 +23,7 @@ function AppContent() {
         />
 
         <SolarSystem />
+        <ErrorMessage />
       </View>
 
       <Footer />
