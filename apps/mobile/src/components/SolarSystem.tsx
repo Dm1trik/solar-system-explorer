@@ -13,6 +13,10 @@ import {
 import { planetImages } from "../constants/planetImages";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import Planet from "./Planet";
+import {
+  MOBILE_SYSTEM_WIDTH,
+  ORBIT_FLATTENING,
+} from "../constants/solarSystem";
 
 export default function SolarSystem() {
   const [layout, setLayout] = useState({
@@ -25,12 +29,16 @@ export default function SolarSystem() {
 
   const { width, height } = layout;
 
-  const orbitFlattening = MOBILE_ORBIT_FLATTENING;
+  const orbitFlattening = ORBIT_FLATTENING;
 
   const systemHeight =
     MAX_ORBIT_RADIUS * 2 * orbitFlattening + SYSTEM_VERTICAL_PADDING;
 
-  const scaleFactor = Math.min(width / SYSTEM_WIDTH, height / systemHeight, 1);
+  const scaleFactor = Math.min(
+    width / MOBILE_SYSTEM_WIDTH,
+    height / MOBILE_SYSTEM_WIDTH,
+    1,
+  );
 
   const centerX = width / 2;
   const centerY = height / 2;

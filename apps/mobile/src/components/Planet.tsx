@@ -2,6 +2,7 @@ import { Image } from "react-native";
 import { getPlanetPosition, getPlanetScale } from "@solar-system/core";
 import type { CelestialBody } from "@solar-system/core";
 import { planetImages } from "../constants/planetImages";
+import { PLANET_SIZE_MULTIPLIER } from "../constants/solarSystem";
 
 type Props = {
   planet: CelestialBody;
@@ -27,7 +28,7 @@ export default function Planet({
   );
 
   const scale = getPlanetScale(angle);
-  const size = planet.size * scaleFactor;
+  const size = planet.size * scaleFactor * PLANET_SIZE_MULTIPLIER;
 
   return (
     <Image
