@@ -228,6 +228,7 @@ export default function SolarSystem() {
               onDragMove={handleDragMove}
               onDragEnd={handleDragEnd}
               onTouchEnd={handleTouchEnd}
+              isDragging={draggedPlanetId === planet.id}
             />
           ))}
         </>

@@ -17,6 +17,7 @@ type Props = {
   onDragMove: (event: GestureResponderEvent) => void;
   onDragEnd: () => void;
   onTouchEnd: (event: GestureResponderEvent) => void;
+  isDragging: boolean;
 };
 
 export default function Planet({
@@ -31,6 +32,7 @@ export default function Planet({
   onDragMove,
   onDragEnd,
   onTouchEnd,
+  isDragging,
 }: Props) {
   const { x, y } = getPlanetPosition(
     planet.orbitRadius * scaleFactor,
@@ -50,7 +52,7 @@ export default function Planet({
         left: centerX + x - size / 2,
         top: centerY + y - size / 2,
         transform: [{ scale }],
-        zIndex: y > 0 ? 30 : 10,
+        zIndex: isDragging ? 40 : y > 0 ? 30 : 10,
       }}
       onStartShouldSetResponder={() => canDrag}
       onResponderGrant={onDragStart}
@@ -68,6 +70,21 @@ export default function Planet({
           height: "100%",
         }}
       />
+      {isDragging && (
+        <View
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: -3,
+            bottom: -3,
+            left: -3,
+            right: -3,
+            borderRadius: (size + 6) / 2,
+            borderWidth: 1.5,
+            borderColor: "#60a5fa",
+          }}
+        />
+      )}
     </View>
   );
 }
