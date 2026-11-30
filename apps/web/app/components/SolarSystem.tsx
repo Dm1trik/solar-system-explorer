@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   clearError,
   fetchPlanetaryPositions,
+  setDraggedPlanetId,
   setPlanetAngle,
 } from "../store/slices/planetsSlice";
 import ErrorMessage from "./ErrorMessage";
@@ -41,10 +42,15 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
   const error = useAppSelector((state) => state.planets.error);
   const isError = error !== null;
 
-  const [draggedPlanetId, setDraggedPlanetId] = useState<string | null>(null);
+  const draggedPlanetId = useAppSelector(
+    (state) => state.planets.draggedPlanetId,
+  );
   const dispatch = useAppDispatch();
   const containerRef = useRef<HTMLElement>(null);
   const [systemLayout, setSystemLayout] = useState<SystemLayout | null>(null);
+
+  const status = useAppSelector((state) => state.planets.status);
+  const isLoading = status === "loading";
 
   useEffect(() => {
     const container = containerRef.current;
@@ -89,16 +95,24 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
     planetId: string,
     event: PointerEvent<HTMLImageElement>,
   ) {
-    setDraggedPlanetId(planetId);
+    if (isLoading) {
+      return;
+    }
+
+    dispatch(setDraggedPlanetId(planetId));
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function handleDragEnd() {
-    setDraggedPlanetId(null);
+    dispatch(setDraggedPlanetId(null));
   }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     if (draggedPlanetId === null || systemLayout === null) {
+      return;
+    }
+
+    if (isLoading) {
       return;
     }
 
@@ -181,6 +195,7 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
               onPointerEnter={() => onHoverChange(planet.id)}
               onPointerLeave={() => onHoverChange(null)}
               orbitFlattening={systemLayout.orbitFlattening}
+              isLoading={isLoading}
             />
           ))}
         </>

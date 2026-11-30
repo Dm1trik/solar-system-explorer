@@ -12,12 +12,14 @@ type PlanetsState = {
   angles: Record<string, number>;
   status: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
+  draggedPlanetId: string | null;
 };
 
 const initialState: PlanetsState = {
   angles: initialAngles,
   status: "idle",
   error: null,
+  draggedPlanetId: null,
 };
 
 type SetPlanetAnglePayload = {
@@ -38,10 +40,9 @@ export const fetchPlanetaryPositions = createAsyncThunk<
   },
   {
     condition: (_, { getState }) => {
-      const state = getState();
-      const status = state.planets.status;
+      const { status, draggedPlanetId } = getState().planets;
 
-      return status !== "loading";
+      return status !== "loading" && draggedPlanetId === null;
     },
   },
 );
@@ -57,6 +58,9 @@ const planetsSlice = createSlice({
     },
     clearError: (state) => {
       state.error = null;
+    },
+    setDraggedPlanetId: (state, action: PayloadAction<string | null>) => {
+      state.draggedPlanetId = action.payload;
     },
   },
   extraReducers(builder) {
@@ -78,6 +82,7 @@ const planetsSlice = createSlice({
   },
 });
 
-export const { setPlanetAngle, clearError } = planetsSlice.actions;
+export const { setPlanetAngle, clearError, setDraggedPlanetId } =
+  planetsSlice.actions;
 
 export default planetsSlice.reducer;

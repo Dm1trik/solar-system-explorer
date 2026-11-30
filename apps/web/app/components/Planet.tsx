@@ -16,6 +16,7 @@ type Props = {
   onPointerEnter: () => void;
   onPointerLeave: () => void;
   orbitFlattening: number;
+  isLoading: boolean;
 };
 
 export default function Planet({
@@ -29,6 +30,7 @@ export default function Planet({
   onPointerEnter,
   onPointerLeave,
   orbitFlattening,
+  isLoading,
 }: Props) {
   const { x, y } = getPlanetPosition(
     planet.orbitRadius * scaleFactor,
@@ -47,8 +49,9 @@ export default function Planet({
       className={cn(
         "absolute -translate-x-1/2 -translate-y-1/2 select-none touch-none transition-[filter] duration-200",
         {
-          "cursor-grab": !isDragging,
-          "cursor-grabbing": isDragging,
+          "cursor-grab": !isDragging && !isLoading,
+          "cursor-grabbing": isDragging && !isLoading,
+          "cursor-not-allowed": isLoading,
           "filter-[drop-shadow(0_0_4px_#60a5fa)_drop-shadow(0_0_15px_#3b82f6)]":
             isHighlighted,
         },
