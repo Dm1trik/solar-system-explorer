@@ -16,6 +16,7 @@ import Planet from "./Planet";
 import {
   MOBILE_SYSTEM_WIDTH,
   ORBIT_FLATTENING,
+  SUN_SIZE_MULTIPLIER,
 } from "../constants/solarSystem";
 import { setDraggedPlanetId } from "@solar-system/core";
 import type { GestureResponderEvent } from "react-native";
@@ -70,7 +71,7 @@ export default function SolarSystem() {
     return null;
   }
 
-  const sunSize = sun.size * scaleFactor;
+  const sunSize = sun.size * scaleFactor * SUN_SIZE_MULTIPLIER;
 
   const dispatch = useAppDispatch();
   const angles = useAppSelector((state) => state.planets.angles);

@@ -123,7 +123,7 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
             width={sun.size}
             height={sun.size}
             className={cn(
-              "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 transition-[filter] duration-300",
+              "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[1.2] lg:scale-100 z-20 transition-[filter] duration-300",
               {
                 "filter-[drop-shadow(0_0_5px_transparent)_drop-shadow(0_0_30px_rgba(249,115,22,0.8))]":
                   hoveredPlanetId !== sun.id,

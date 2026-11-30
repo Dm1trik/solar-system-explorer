@@ -2,7 +2,10 @@ import { Image, View } from "react-native";
 import { getPlanetPosition, getPlanetScale } from "@solar-system/core";
 import type { CelestialBody } from "@solar-system/core";
 import { planetImages } from "../constants/planetImages";
-import { PLANET_SIZE_MULTIPLIER } from "../constants/solarSystem";
+import {
+  MIN_PLANET_SIZE,
+  PLANET_SIZE_MULTIPLIER,
+} from "../constants/solarSystem";
 import type { GestureResponderEvent } from "react-native";
 
 type Props = {
@@ -41,7 +44,10 @@ export default function Planet({
   );
 
   const scale = getPlanetScale(angle);
-  const size = planet.size * scaleFactor * PLANET_SIZE_MULTIPLIER;
+  const size = Math.max(
+    planet.size * scaleFactor * PLANET_SIZE_MULTIPLIER,
+    MIN_PLANET_SIZE,
+  );
 
   return (
     <View
@@ -60,6 +66,7 @@ export default function Planet({
       onResponderEnd={onTouchEnd}
       onResponderRelease={onDragEnd}
       onResponderTerminate={onDragEnd}
+      hitSlop={6}
     >
       <Image
         source={planetImages[planet.id]}

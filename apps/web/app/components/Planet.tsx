@@ -48,7 +48,7 @@ export default function Planet({
       height={planet.size}
       draggable={false}
       className={cn(
-        "absolute -translate-x-1/2 -translate-y-1/2 select-none touch-none transition-[filter] duration-200",
+        "absolute -translate-x-1/2 -translate-y-1/2 min-w-7 min-h-7 lg:min-w-0 lg:min-h-0 select-none touch-none transition-[filter] duration-200",
         {
           "cursor-grab": !isDragging && !isLoading,
           "cursor-grabbing": isDragging && !isLoading,
