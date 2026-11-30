@@ -1,8 +1,9 @@
-import { Image } from "react-native";
+import { Image, View } from "react-native";
 import { getPlanetPosition, getPlanetScale } from "@solar-system/core";
 import type { CelestialBody } from "@solar-system/core";
 import { planetImages } from "../constants/planetImages";
 import { PLANET_SIZE_MULTIPLIER } from "../constants/solarSystem";
+import type { GestureResponderEvent } from "react-native";
 
 type Props = {
   planet: CelestialBody;
@@ -11,6 +12,11 @@ type Props = {
   orbitFlattening: number;
   centerX: number;
   centerY: number;
+  canDrag: boolean;
+  onDragStart: (event: GestureResponderEvent) => void;
+  onDragMove: (event: GestureResponderEvent) => void;
+  onDragEnd: () => void;
+  onTouchEnd: (event: GestureResponderEvent) => void;
 };
 
 export default function Planet({
@@ -20,6 +26,11 @@ export default function Planet({
   orbitFlattening,
   centerX,
   centerY,
+  canDrag,
+  onDragStart,
+  onDragMove,
+  onDragEnd,
+  onTouchEnd,
 }: Props) {
   const { x, y } = getPlanetPosition(
     planet.orbitRadius * scaleFactor,
@@ -31,10 +42,7 @@ export default function Planet({
   const size = planet.size * scaleFactor * PLANET_SIZE_MULTIPLIER;
 
   return (
-    <Image
-      source={planetImages[planet.id]}
-      resizeMode="contain"
-      accessibilityLabel={planet.name}
+    <View
       style={{
         position: "absolute",
         width: size,
@@ -44,6 +52,22 @@ export default function Planet({
         transform: [{ scale }],
         zIndex: y > 0 ? 30 : 10,
       }}
-    />
+      onStartShouldSetResponder={() => canDrag}
+      onResponderGrant={onDragStart}
+      onResponderMove={onDragMove}
+      onResponderEnd={onTouchEnd}
+      onResponderRelease={onDragEnd}
+      onResponderTerminate={onDragEnd}
+    >
+      <Image
+        source={planetImages[planet.id]}
+        resizeMode="contain"
+        accessibilityLabel={planet.name}
+        style={{
+          width: "100%",
+          height: "100%",
+        }}
+      />
+    </View>
   );
 }
