@@ -15,8 +15,14 @@ import ErrorMessage from "./ErrorMessage";
 import type { PointerEvent } from "react";
 import { getAngleFromPosition } from "../utils/getAngleFromPosition";
 import { SYSTEM_HEIGHT, SYSTEM_WIDTH } from "../constants/solarSystem";
+import cn from "classnames";
 
-export default function SolarSystem() {
+type Props = {
+  hoveredPlanetId: string | null;
+  onHoverChange: (id: string | null) => void;
+};
+
+export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
   const sun = celestialBodies.find((body) => body.id === "sun");
   const angles = useAppSelector((state) => state.planets.angles);
   const planets = celestialBodies.filter((body) => body.id !== "sun");
@@ -106,15 +112,30 @@ export default function SolarSystem() {
             alt={sun.name}
             width={sun.size}
             height={sun.size}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 drop-shadow-[0_0_30px_rgba(249,115,22,0.8)]"
+            className={cn(
+              "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 transition-[filter] duration-300",
+              {
+                "filter-[drop-shadow(0_0_5px_transparent)_drop-shadow(0_0_30px_rgba(249,115,22,0.8))]":
+                  hoveredPlanetId !== sun.id,
+
+                "filter-[drop-shadow(0_0_15px_rgba(255,80,30,0.7))_drop-shadow(0_0_35px_rgba(239,68,68,0.9))]":
+                  hoveredPlanetId === sun.id,
+              },
+            )}
             style={{
               width: sun.size * scaleFactor,
               height: sun.size * scaleFactor,
             }}
+            onPointerEnter={() => onHoverChange(sun.id)}
+            onPointerLeave={() => onHoverChange(null)}
           />
 
           {planets.map((planet) => (
-            <Orbit key={planet.id} radius={planet.orbitRadius * scaleFactor} />
+            <Orbit
+              key={planet.id}
+              radius={planet.orbitRadius * scaleFactor}
+              isHighlighted={draggedPlanetId === planet.id}
+            />
           ))}
 
           {planets.map((planet) => (
@@ -126,6 +147,9 @@ export default function SolarSystem() {
               onDragEnd={handleDragEnd}
               isDragging={draggedPlanetId === planet.id}
               scaleFactor={scaleFactor}
+              isHighlighted={hoveredPlanetId === planet.id}
+              onPointerEnter={() => onHoverChange(planet.id)}
+              onPointerLeave={() => onHoverChange(null)}
             />
           ))}
         </>

@@ -12,6 +12,9 @@ type Props = {
   onDragEnd: () => void;
   isDragging: boolean;
   scaleFactor: number;
+  isHighlighted: boolean;
+  onPointerEnter: () => void;
+  onPointerLeave: () => void;
 };
 
 export default function Planet({
@@ -21,6 +24,9 @@ export default function Planet({
   onDragEnd,
   isDragging,
   scaleFactor,
+  isHighlighted,
+  onPointerEnter,
+  onPointerLeave,
 }: Props) {
   const { x, y } = getPlanetPosition(planet.orbitRadius * scaleFactor, angle);
   const scale = getPlanetScale(angle);
@@ -33,10 +39,12 @@ export default function Planet({
       height={planet.size}
       draggable={false}
       className={cn(
-        "absolute -translate-x-1/2 -translate-y-1/2 select-none touch-none",
+        "absolute -translate-x-1/2 -translate-y-1/2 select-none touch-none transition-[filter] duration-200",
         {
           "cursor-grab": !isDragging,
           "cursor-grabbing": isDragging,
+          "filter-[drop-shadow(0_0_4px_#60a5fa)_drop-shadow(0_0_15px_#3b82f6)]":
+            isHighlighted,
         },
       )}
       style={{
@@ -51,6 +59,8 @@ export default function Planet({
       onPointerUp={onDragEnd}
       onPointerCancel={onDragEnd}
       onLostPointerCapture={onDragEnd}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
     />
   );
 }
