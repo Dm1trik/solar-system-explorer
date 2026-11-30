@@ -94,6 +94,20 @@ export default function SolarSystem({ hoveredPlanetId, onHoverChange }: Props) {
     dispatch(fetchPlanetaryPositions());
   }, [dispatch]);
 
+  useEffect(() => {
+    return () => {
+      if (activePointerId.current !== null) {
+        activePointerId.current = null;
+        dispatch(setDraggedPlanetId(null));
+      }
+    };
+  }, [dispatch]);
+
+  if (!sun) {
+    console.error("Sun was not found in celestial bodies.");
+    return null;
+  }
+
   if (!sun) {
     console.error("Sun was not found in celestial bodies.");
     return null;
