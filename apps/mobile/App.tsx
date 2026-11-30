@@ -1,7 +1,7 @@
 import "./global.css";
 
 import { StatusBar } from "expo-status-bar";
-import { Text, View } from "react-native";
+import { Text, View, Image } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import StoreProvider from "./src/store/StoreProvider";
 import Header from "./src/components/Header";
@@ -12,8 +12,17 @@ function AppContent() {
     <SafeAreaView className="flex-1 bg-gray-900">
       <Header />
 
-      <View className="flex-1 items-center justify-center bg-slate-950">
-        <Text className="text-white">Solar System</Text>
+      <View className="relative flex-1">
+        <Image
+          source={require("./assets/space-background.webp")}
+          resizeMode="cover"
+          className="absolute inset-0 size-full"
+          accessible={false}
+        />
+
+        <View className="flex-1 items-center justify-center">
+          <Text className="text-white">Solar System</Text>
+        </View>
       </View>
 
       <Footer />
