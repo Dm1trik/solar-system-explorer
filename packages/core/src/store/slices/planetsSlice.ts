@@ -1,12 +1,12 @@
-import { getPlanetaryPositions } from "@solar-system/core";
-import { initialAngles } from "@solar-system/core";
-import { getPlanetAngles } from "@solar-system/core";
+import { getPlanetaryPositions } from "../../api/getPlanetaryPositions";
+import { initialAngles } from "../../constants/initialAngles";
+import { getPlanetAngles } from "../../utils/getPlanetAngles";
 import {
   createAsyncThunk,
   createSlice,
   type PayloadAction,
 } from "@reduxjs/toolkit";
-import { RootState } from "../store";
+import type { RootState } from "../store";
 
 type PlanetsState = {
   angles: Record<string, number>;

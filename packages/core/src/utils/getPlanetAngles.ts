@@ -1,5 +1,5 @@
-import { celestialBodies } from "@solar-system/core";
-import type { PlanetaryPositionsResponse } from "@solar-system/core";
+import { celestialBodies } from "../constants/celestialBodies";
+import type { PlanetaryPositionsResponse } from "../types/planetaryPositions";
 
 export function getPlanetAngles(
   data: PlanetaryPositionsResponse,

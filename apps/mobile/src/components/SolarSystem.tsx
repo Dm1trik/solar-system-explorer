@@ -57,12 +57,6 @@ export default function SolarSystem() {
     setLayout({ width, height });
   }
 
-  if (!sun) {
-    return null;
-  }
-
-  const sunSize = sun.size * scaleFactor * SUN_SIZE_MULTIPLIER;
-
   const dispatch = useAppDispatch();
   const angles = useAppSelector((state) => state.planets.angles);
 
@@ -172,6 +166,12 @@ export default function SolarSystem() {
       }
     };
   }, [dispatch]);
+
+  if (!sun) {
+    return null;
+  }
+
+  const sunSize = sun.size * scaleFactor * SUN_SIZE_MULTIPLIER;
 
   return (
     <View className="relative flex-1" onLayout={handleLayout}>

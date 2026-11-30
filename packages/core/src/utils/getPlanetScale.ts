@@ -1,4 +1,4 @@
-import { PERSPECTIVE_STRENGTH } from "@solar-system/core";
+import { PERSPECTIVE_STRENGTH } from "../constants/solarSystem";
 
 export function getPlanetScale(angle: number) {
   const radians = angle * (Math.PI / 180);
