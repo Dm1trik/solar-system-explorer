@@ -6,6 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import StoreProvider from "./src/store/StoreProvider";
 import Header from "./src/components/Header";
 import Footer from "./src/components/Footer";
+import SolarSystem from "./src/components/SolarSystem";
 
 function AppContent() {
   return (
@@ -20,9 +21,7 @@ function AppContent() {
           accessible={false}
         />
 
-        <View className="flex-1 items-center justify-center">
-          <Text className="text-white">Solar System</Text>
-        </View>
+        <SolarSystem />
       </View>
 
       <Footer />
