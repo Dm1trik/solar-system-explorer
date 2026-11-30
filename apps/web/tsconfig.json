@@ -28,11 +28,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    "../../packages/core/src/types/planetaryPositions.ts",
-    "../../packages/core/src/constants/solarSystem.ts",
-    "../../packages/core/src/utils/getPlanetScale.ts",
-    "../../packages/core/src/utils/getPlanetAngles.ts"
+    "**/*.mts"
   ],
   "exclude": ["node_modules"]
 }

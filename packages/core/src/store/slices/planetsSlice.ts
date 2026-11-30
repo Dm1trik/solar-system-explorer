@@ -1,5 +1,5 @@
 import { getPlanetaryPositions } from "@solar-system/core/src/api/getPlanetaryPositions";
-import { initialAngles } from "@/app/constants/initialAngles";
+import { initialAngles } from "../../constants/initialAngles";
 import { getPlanetAngles } from "@solar-system/core";
 import {
   createAsyncThunk,

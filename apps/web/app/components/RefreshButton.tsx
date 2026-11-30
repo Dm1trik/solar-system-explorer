@@ -3,7 +3,7 @@ import cn from "classnames";
 
 import { RefreshCw } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { fetchPlanetaryPositions } from "../store/slices/planetsSlice";
+import { fetchPlanetaryPositions } from "@solar-system/core";
 
 export default function RefreshButton() {
   const dispatch = useAppDispatch();

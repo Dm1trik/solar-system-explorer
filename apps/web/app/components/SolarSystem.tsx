@@ -11,7 +11,7 @@ import {
   fetchPlanetaryPositions,
   setDraggedPlanetId,
   setPlanetAngle,
-} from "../store/slices/planetsSlice";
+} from "@solar-system/core";
 import ErrorMessage from "./ErrorMessage";
 import type { PointerEvent } from "react";
 import { getAngleFromPosition } from "@solar-system/core";

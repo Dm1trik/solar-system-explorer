@@ -11,3 +11,13 @@ export { getPlanetScale } from "./utils/getPlanetScale";
 export { getPlanetAngles } from "./utils/getPlanetAngles";
 
 export * from "./constants/solarSystem";
+
+export { makeStore } from "./store/store";
+export type { AppStore, RootState, AppDispatch } from "./store/store";
+
+export {
+  fetchPlanetaryPositions,
+  setPlanetAngle,
+  setDraggedPlanetId,
+  clearError,
+} from "./store/slices/planetsSlice";
