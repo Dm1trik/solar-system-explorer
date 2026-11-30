@@ -1,7 +1,7 @@
 import "./global.css";
 
 import { StatusBar } from "expo-status-bar";
-import { Text, View, Image } from "react-native";
+import { View, Image } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import StoreProvider from "./src/store/StoreProvider";
 import Header from "./src/components/Header";

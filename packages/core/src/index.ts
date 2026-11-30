@@ -9,6 +9,7 @@ export type { CelestialBody } from "./types/celestialBody";
 
 export { getPlanetScale } from "./utils/getPlanetScale";
 export { getPlanetAngles } from "./utils/getPlanetAngles";
+export { initialAngles } from "./constants/initialAngles";
 
 export * from "./constants/solarSystem";
 

@@ -2,19 +2,12 @@
   "name": "solar-system",
   "private": true,
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "overrides": {
-    "lightningcss": "1.30.1"
-  },
+  "description": "Cross-platform Solar System Explorer built with Next.js, React Native and shared Redux Toolkit logic.",
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "lightningcss": "1.30.1"
+  }
 }

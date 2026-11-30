@@ -2,14 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { View, Image } from "react-native";
 import type { LayoutChangeEvent } from "react-native";
 import Svg, { Ellipse } from "react-native-svg";
-import {
-  celestialBodies,
-  SYSTEM_WIDTH,
-  MAX_ORBIT_RADIUS,
-  SYSTEM_VERTICAL_PADDING,
-  MOBILE_ORBIT_FLATTENING,
-  fetchPlanetaryPositions,
-} from "@solar-system/core";
+import { celestialBodies, fetchPlanetaryPositions } from "@solar-system/core";
 import { planetImages } from "../constants/planetImages";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import Planet from "./Planet";
@@ -48,9 +41,6 @@ export default function SolarSystem() {
   const { width, height } = layout;
 
   const orbitFlattening = ORBIT_FLATTENING;
-
-  const systemHeight =
-    MAX_ORBIT_RADIUS * 2 * orbitFlattening + SYSTEM_VERTICAL_PADDING;
 
   const scaleFactor = Math.min(
     width / MOBILE_SYSTEM_WIDTH,
